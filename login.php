@@ -78,7 +78,7 @@ include 'includes/header.php';
              placeholder="Enter email or username">
     </div>
 
-    <div class="form-group">
+    <!--<div class="form-group">
       <label for="password" class="form-label">Password</label>
       <input type="password"
              id="password"
@@ -86,7 +86,34 @@ include 'includes/header.php';
              class="form-control"
              required
              placeholder="Enter password">
+    </div> -->
+    <div class="form-group">
+    <label for="password" class="form-label">Password</label>
+
+    <div style="position: relative;">
+        <input type="password"
+               id="password"
+               name="password"
+               class="form-control"
+               required
+               placeholder="Enter password"
+               style="padding-right: 45px;">
+
+        <button type="button"
+                onclick="togglePassword('password', this)"
+                style="
+                    position: absolute;
+                    right: 12px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    border: none;
+                    background: transparent;
+                    cursor: pointer;
+                ">
+            <i class="fa-solid fa-eye"></i>
+        </button>
     </div>
+</div>
 
     <button type="submit"
             class="btn btn-primary btn-block"
@@ -94,6 +121,23 @@ include 'includes/header.php';
       <i class="fa-solid fa-right-to-bracket"></i> Log In
     </button>
   </form>
+
+  <script>
+function togglePassword(fieldId, button) {
+    const input = document.getElementById(fieldId);
+    const icon = button.querySelector('i');
+
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+</script>
 
   <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
     Don't have an account yet?
