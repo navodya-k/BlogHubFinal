@@ -53,8 +53,7 @@ include 'includes/header.php';
   <h1 class="hero-title">Welcome to Blog<span>Hub</span></h1>
 
   <p class="hero-subtitle">
-    A blogging platform for University of Moratuwa IT &amp; Management students
-    to share tutorials, technical reviews, academic projects, and ideas.
+    Share your ideas, experiences, and knowledge with the community. Discover inspiring stories, explore new perspectives, and connect through meaningful content.
   </p>
 
   <?php if (!is_logged_in()): ?>

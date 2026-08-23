@@ -54,8 +54,39 @@ function get_cover_image_url($cover_filename) {
     return 'assets/images/default-cover.jpg';
 }
 
+
+/* Remove Markdown symbols for blog previews */
+function strip_markdown_formatting($text) {
+
+    // Remove headings: ## Heading
+    $text = preg_replace('/^\s{0,3}#{1,6}\s*/m', '', $text);
+
+    // Remove bold: **text**
+    $text = preg_replace('/\*\*(.*?)\*\*/s', '$1', $text);
+
+    // Remove bold: __text__
+    $text = preg_replace('/__(.*?)__/s', '$1', $text);
+
+    // Remove italic: *text*
+    $text = preg_replace('/\*(.*?)\*/s', '$1', $text);
+
+    // Remove italic: _text_
+    $text = preg_replace('/_(.*?)_/s', '$1', $text);
+
+    return trim($text);
+}
+
+
+/* Create short preview for homepage cards */
 function get_excerpt($text, $limit = 140) {
+
     $clean_text = strip_tags($text);
+
+    // Remove Markdown symbols from preview
+    $clean_text = strip_markdown_formatting($clean_text);
+
+    // Remove extra line breaks/spaces
+    $clean_text = preg_replace('/\s+/', ' ', $clean_text);
 
     if (strlen($clean_text) <= $limit) {
         return $clean_text;
@@ -64,15 +95,35 @@ function get_excerpt($text, $limit = 140) {
     return substr($clean_text, 0, $limit) . '...';
 }
 
+
+/* Display formatted blog content on Read Article page */
 function format_blog_content($text) {
-    // Escape HTML first for security.
+
+    // Escape HTML first for security
     $text = escape($text);
 
-    // Supported lightweight Markdown: bold, italic and level-2 headings.
-    $text = preg_replace('/\*\*(.*?)\*\*/s', '<strong>$1</strong>', $text);
-    $text = preg_replace('/\*(.*?)\*/s', '<em>$1</em>', $text);
-    $text = preg_replace('/^##\s+(.+)$/m', '<h2>$1</h2>', $text);
+    // Heading
+    $text = preg_replace(
+        '/^##\s+(.+)$/m',
+        '<h2>$1</h2>',
+        $text
+    );
+
+    // Bold
+    $text = preg_replace(
+        '/\*\*(.*?)\*\*/s',
+        '<strong>$1</strong>',
+        $text
+    );
+
+    // Italic
+    $text = preg_replace(
+        '/\*(.*?)\*/s',
+        '<em>$1</em>',
+        $text
+    );
 
     return nl2br($text);
 }
+
 ?>

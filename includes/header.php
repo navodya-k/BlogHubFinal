@@ -6,6 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/db.php';
 
 $page_title = $page_title ?? 'BlogHub - University Blog Application';
 $current_page = basename($_SERVER['PHP_SELF']);
@@ -56,15 +57,46 @@ $current_page = basename($_SERVER['PHP_SELF']);
             </a>
           </li>
 
-          <li>
-            <div class="user-badge">
-              <span class="user-avatar">
-                <?= strtoupper(substr($_SESSION['username'] ?? 'U', 0, 1)) ?>
-              </span>
-              <span><?= escape($_SESSION['username'] ?? 'User') ?></span>
-            </div>
-          </li>
+      <li>
+  <?php
+  $header_profile_image = null;
 
+  if (isset($_SESSION['user_id'])) {
+      $profile_stmt = $pdo->prepare(
+          "SELECT profile_image FROM users WHERE id = ?"
+      );
+      $profile_stmt->execute([(int)$_SESSION['user_id']]);
+      $header_profile_image = $profile_stmt->fetchColumn();
+  }
+  ?>
+
+  <a href="profile.php"
+     class="user-badge <?= $current_page === 'profile.php' ? 'active' : '' ?>"
+     title="My Account">
+
+    <?php if (!empty($header_profile_image)): ?>
+
+      <img src="uploads/profiles/<?= escape($header_profile_image) ?>"
+           alt="Profile Photo"
+           style="
+             width: 36px;
+             height: 36px;
+             border-radius: 50%;
+             object-fit: cover;
+             border: 2px solid #4f46e5;
+           ">
+
+    <?php else: ?>
+
+      <span class="user-avatar">
+        <?= strtoupper(substr($_SESSION['username'] ?? 'U', 0, 1)) ?>
+      </span>
+
+    <?php endif; ?>
+
+    <span><?= escape($_SESSION['username'] ?? 'User') ?></span>
+  </a>
+</li>
           <li>
             <a href="logout.php" class="nav-link nav-btn">
               <i class="fa-solid fa-right-from-bracket"></i> Logout
